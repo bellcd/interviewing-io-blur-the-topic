@@ -1,0 +1,113 @@
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #ffffff;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-track: #d1d5db;
+  --color-track-on: #4f46e5;
+  --color-knob: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #111827;
+    --color-text: #f3f4f6;
+    --color-muted: #9ca3af;
+    --color-track: #374151;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 16.25rem;
+  font:
+    0.875rem/1.4 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.card {
+  padding: 1rem;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 0.9375rem;
+}
+
+.sub {
+  margin: 0 0 0.875rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.row > span:first-child {
+  font-weight: 500;
+}
+
+/* Toggle switch: a flex track with a knob slid via transform. The label/track is the visible control; the input is hidden. */
+/* TODO(a11y): display:none drops the input from the tab order / a11y tree. Improve. */
+.toggle-input {
+  display: none;
+}
+
+.track {
+  --track-width: 2.625rem;
+  --track-height: 1.5rem;
+  --track-padding: 0.1875rem;
+  --knob-size: 1.125rem;
+
+  display: flex;
+  align-items: center;
+  width: var(--track-width);
+  height: var(--track-height);
+  padding: var(--track-padding);
+  background-color: var(--color-track);
+  border-radius: 999px;
+  transition-property: background-color;
+  transition-duration: 0.15s;
+}
+
+.knob {
+  width: var(--knob-size);
+  height: var(--knob-size);
+  background-color: var(--color-knob);
+  border-radius: 50%;
+  transition-property: transform;
+  transition-duration: 0.15s;
+}
+
+.toggle-input:checked + .row {
+  .track {
+    background-color: var(--color-track-on);
+  }
+
+  .knob {
+    transform: translateX(
+      calc(var(--track-width) - var(--knob-size) - 2 * var(--track-padding))
+    );
+  }
+}
+
+.hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}

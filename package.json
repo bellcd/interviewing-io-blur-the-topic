@@ -1,0 +1,17 @@
+{
+  "name": "interviewing-io-blur-the-topic",
+  "version": "0.1.0",
+  "description": "Chrome extension that blurs the topic breadcrumb on the interviewing.io AI interviewer.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "icons": "node tools/gen-icons.mjs",
+    "package": "node tools/package.mjs",
+    "build": "npm run icons && npm run package"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "devDependencies": {
+    "adm-zip": "0.5.17",
+    "sharp": "0.35.1"
+  }
+}
